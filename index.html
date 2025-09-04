@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sudoku Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="instructions-modal" class="modal">
+  <div class="modal-content">
+    <h2>Instructions</h2>
+    <ul>
+      <li>Select a number from the palette below the board.</li>
+      <li>Click a cell to place the selected number.</li>
+      <li>Double-click a cell to remove the number.</li>
+      <li>Matching numbers are highlighted automatically.</li>
+      <li>Conflicting numbers are highlighted in red.</li>
+      <li>Use the Solve button to fill the solution if needed.</li>
+      <li>Check your solution anytime with the Check button.</li>
+    </ul>
+    <button id="start-game-btn">Start Game</button>
+  </div>
+</div>
+
+  <h1>Sudoku Game</h1>
+
+<div class="game-info">
+  <select onchange="changeDifficulty(this.value)">
+    <option value="easy">Easy</option>
+    <option value="medium">Medium</option>
+    <option value="hard">Hard</option>
+  </select>
+
+  <div id="timer">⏱ Time: 0s</div>
+  <div id="score">⭐ Score: 0</div>
+</div>
+
+<div id="sudoku-board"></div>
+
+<div id="number-palette">
+  <button class="num-btn" data-num="1">1</button>
+  <button class="num-btn" data-num="2">2</button>
+  <button class="num-btn" data-num="3">3</button>
+  <button class="num-btn" data-num="4">4</button>
+  <button class="num-btn" data-num="5">5</button>
+  <button class="num-btn" data-num="6">6</button>
+  <button class="num-btn" data-num="7">7</button>
+  <button class="num-btn" data-num="8">8</button>
+  <button class="num-btn" data-num="9">9</button>
+</div>
+
+<button onclick="checkSolution()">Check Solution</button>
+<button onclick="solvePuzzle()">Solve Puzzle</button>
+<button onclick="resetGame()">Restart</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
